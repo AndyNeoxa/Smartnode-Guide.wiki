@@ -51,10 +51,23 @@ With these settings, Fail2Ban will be active for SSH, monitoring the specified l
 reboot
 ```
 
-## 5: Add a system user
+## 5: Add a system user, create a Neoxa Directory and download the latest daemon
+Create a system user:
 ```
 sudo adduser new_username
 ```
-
+Download and unzip the latest Neoxa daemon:
+```
+wget https://github.com/NeoxaChain/Neoxa/releases/download/v5.1.1.3/neoxad-5.1.1.3-linux64.zip
+```
+```
+unzip neoxad-5.1.1.3-linux64.zip
+```
+```
+mkdir ~/.neoxacore && touch ~/.neoxacore/neoxa.conf
+```
+```
+echo "daemon=1" >> ~/.neoxacore/neoxa.conf
+```
 
 
