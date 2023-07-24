@@ -70,4 +70,52 @@ mkdir ~/.neoxacore && touch ~/.neoxacore/neoxa.conf
 echo "daemon=1" >> ~/.neoxacore/neoxa.conf
 ```
 
+## 6: Setup wallet locally
+This section of the guide is dedicated to setting up your local wallet or control wallet for Neoxa. If you already have the Neoxa core wallet running, you may proceed to the next section.
 
+* Download the latest Neoxa wallet on Github: https://github.com/NeoxaChain/Neoxa/releases
+
+* Begin by opening the wallet and allowing it to complete the syncing process.
+
+* Next, secure your wallet by encrypting it through the "Settings" menu and selecting "Encrypt Wallet."
+
+* Generate a new receiving address within the wallet.
+
+* It is crucial to create a backup of your wallet.dat file. To do this, navigate to "File" and choose "Backup Wallet." Make sure to store this backup in multiple secure locations.
+
+* Send 1 million Neoxa to self (this is the current collateral amount for Neox masternodes).
+
+* Wait for 1 confirmation to complete the transaction.
+
+## 7:  Build protx command within your wallet
+Below is an example of what the protx quick_setup command should look like. You can copy the example below into a Notepad and edit it with your values.
+
+```
+protx quick_setup "cfc14de1e1cbe2bf619a6d152a0ade2e4841b6df8817327bbdf8f69e868a553c" "0" "192.168.10.1:8788" "GJ4XMMYGem8AV36yyojdiMfVAp9kEueTmq"
+```
+
+Transaction ID: In your wallet, go to "Transactions," right-click the one you sent yourself earlier, and "Copy Transaction ID." Replace the Transaction ID in the example.
+
+Collateral index: Go to "Tools" > "Debug console." Type "smartnode outputs" to check if it's 1 or 0. Adjust the example command if needed.
+
+Your smartnode server IP and port: Replace the example IP with your Smartnode server.
+
+Fee address: This should be any address in your wallet that contains enough Neox to pay the fee (cannot be the address to which you sent the 1 million Neox). When you enter the "protx quick_setup" command, it is considered a transaction and requires a small fee. 0.005 Neox is enough. In the Debug console, use "listaddressbalances" to display all addresses with a balance, choose one, and replace the address in the example command.
+
+* Execute the "protx quick_setup" command within the Debug console. This action will generate a .conf file for that specific node in the directory where the wallet is currently located. Open the file and copy its contents for further use.
+
+## 8:  Complete Smartnode configuration on VPS
+Now we will move our configuration over to our server.
+```
+~./neoxa-cli stop
+nano ~/.neoxacore/neoxa.conf
+```
+Paste the contents you copied from the .conf file generated during the execution of the "protx" command. After pasting, save the changes and proceed to exit the file.
+
+Start your daemon:
+```
+~/./neoxad
+```
+To see if your Smartnode is running successfully, run:
+```
+~/./neoxa-cli smartnode status```
