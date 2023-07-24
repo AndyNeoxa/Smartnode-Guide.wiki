@@ -118,4 +118,5 @@ Start your daemon:
 ```
 To see if your Smartnode is running successfully, run:
 ```
-~/./neoxa-cli smartnode status```
+~/./neoxa-cli smartnode status
+```
