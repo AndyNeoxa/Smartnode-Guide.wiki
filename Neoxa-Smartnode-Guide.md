@@ -61,6 +61,9 @@ Download and unzip the latest Neoxa daemon:
 mkdir neoxa
 ```
 ```
+cd neoxa
+```
+```
 wget https://github.com/NeoxaChain/Neoxa/releases/download/v5.1.1.3/neoxad-5.1.1.3-linux64.zip
 ```
 ```
