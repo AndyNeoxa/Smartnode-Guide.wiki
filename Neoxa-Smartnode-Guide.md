@@ -58,10 +58,16 @@ sudo adduser new_username
 ```
 Download and unzip the latest Neoxa daemon:
 ```
+mkdir neoxa
+```
+```
 wget https://github.com/NeoxaChain/Neoxa/releases/download/v5.1.1.3/neoxad-5.1.1.3-linux64.zip
 ```
 ```
 unzip neoxad-5.1.1.3-linux64.zip
+```
+```
+sudo chmod +x neoxad neoxa-cli
 ```
 ```
 mkdir ~/.neoxacore && touch ~/.neoxacore/neoxa.conf
@@ -114,7 +120,7 @@ Paste the contents you copied from the .conf file generated during the execution
 
 Start your daemon:
 ```
-~/./neoxad
+~./neoxad
 ```
 To see if your Smartnode is running successfully, run:
 ```
